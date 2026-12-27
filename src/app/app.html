@@ -49,6 +49,41 @@
       Reiniciar
     </button>
   </div>
+
+  <!-- Ejercicio 5 - Paso 3: muestra el vídeo de YouTube al detectar la secuencia -->
+  @if (mostrarVideo) {
+    <div
+      style="margin-top: 1.5rem;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      max-width: 640px;"
+    >
+      <div style="display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;">
+        <span>Secuencia detectada: <strong>QWERTY</strong></span>
+        <button type="button" (click)="mostrarVideo = false">
+          Ocultar vídeo
+        </button>
+      </div>
+      <iframe
+        width="100%"
+        height="360"
+        src="https://www.youtube.com/embed/RCA3EfKUJMw"
+        title="Vídeo QWERTY"
+        allow="accelerometer;
+        autoplay;
+        clipboard-write;
+        encrypted-media;
+        gyroscope;
+        picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  }
   <router-outlet />
 </div>
 

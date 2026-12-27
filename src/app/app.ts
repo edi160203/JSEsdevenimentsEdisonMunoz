@@ -29,11 +29,17 @@ export class App {
 
   // Ejercicio 2 - Paso 2: guarda la tecla pulsada (decisión práctica: mostrar "Espacio" si es espacio)
   // Ejercicio 3 - Paso 2: acumula caracteres imprimibles (longitud 1) en textoAcumulado
+  // Ejercicio 5 - Paso 2: detecta la secuencia "QWERTY" (sin distinguir mayúsculas) para mostrar el vídeo
   alPresionarTecla(event: KeyboardEvent): void {
     this.teclaActiva = event.key === ' ' ? 'Espacio' : event.key;
 
     if (event.key.length === 1) {
       this.textoAcumulado += event.key;
+
+      this.secuenciaTeclas = (this.secuenciaTeclas + event.key).slice(-6);
+      if (this.secuenciaTeclas.toUpperCase() === 'QWERTY') {
+        this.mostrarVideo = true;
+      }
     }
   }
 
@@ -57,4 +63,8 @@ export class App {
   reiniciarClics(): void {
     this.clicsContador = 0;
   }
+
+  // Ejercicio 5 - Paso 1: guarda las últimas teclas y controla si se muestra el vídeo
+  secuenciaTeclas: string = '';
+  mostrarVideo: boolean = false;
 }
