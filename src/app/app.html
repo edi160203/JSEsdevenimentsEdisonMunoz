@@ -1,9 +1,20 @@
 <!-- Ejercicio 1 - Paso 4: contenedor con color dinámico y eventos de ratón -->
+<!-- Ejercicio 2 - Paso 4: líneas 8 y 9 añadidas para eventos de teclado en ventana -->
+
 <div
   [style.backgroundColor]="colorFons"
   (mousedown)="alPulsar()"
   (mouseup)="alSoltar()"
+  (window:keydown)="alPresionarTecla($event)"
+  (window:keyup)="alSoltarTecla()"
   style="min-height: 100vh; width: 100%;"
 >
+
+  <!-- Ejercicio 2 - Paso 5: muestra la tecla en grande solo mientras está pulsada -->
+  @if (teclaActiva) {
+    <span style="font-size: 6rem; font-weight: bold;">{{ teclaActiva }}</span>
+  }
+
   <router-outlet />
 </div>
+

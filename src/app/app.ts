@@ -22,4 +22,18 @@ export class App {
   alSoltar(): void {
     this.colorFons = 'orange';
   }
+
+
+  // Ejercicio 2 - Paso 1: guarda la tecla pulsada o null si no hay ninguna
+  teclaActiva: string | null = null;
+
+  // Ejercicio 2 - Paso 2: guarda la tecla pulsada (decisión práctica: mostrar "Espacio" si es espacio)
+  alPresionarTecla(event: KeyboardEvent): void {
+    this.teclaActiva = event.key === ' ' ? 'Espacio' : event.key;
+  }
+
+  // Ejercicio 2 - Paso 3: limpia la tecla activa al soltar para ocultarla de la pantalla
+  alSoltarTecla(): void {
+    this.teclaActiva = null;
+  }
 }
