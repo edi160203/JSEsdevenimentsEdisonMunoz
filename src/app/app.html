@@ -29,6 +29,26 @@
       {{ textoAcumulado }}
     </div>
   }
+
+  <!-- Ejercicio 4 - Paso 4: botón para contar clics, contador visible y botón para reiniciar -->
+  <div
+    style="margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    color: #111;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;"
+  >
+    <button type="button" (click)="incrementarClics()">
+      Clicar
+    </button>
+    <span>Clics: <strong>{{ clicsContador }}</strong></span>
+    <button type="button" (click)="reiniciarClics()">
+      Reiniciar
+    </button>
+  </div>
   <router-outlet />
 </div>
 

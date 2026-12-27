@@ -27,9 +27,6 @@ export class App {
   // Ejercicio 2 - Paso 1: guarda la tecla pulsada o null si no hay ninguna
   teclaActiva: string | null = null;
 
-  // Ejercicio 3 - Paso 1: acumula todos los caracteres pulsados en una cadena
-  textoAcumulado: string = '';
-
   // Ejercicio 2 - Paso 2: guarda la tecla pulsada (decisión práctica: mostrar "Espacio" si es espacio)
   // Ejercicio 3 - Paso 2: acumula caracteres imprimibles (longitud 1) en textoAcumulado
   alPresionarTecla(event: KeyboardEvent): void {
@@ -43,5 +40,21 @@ export class App {
   // Ejercicio 2 - Paso 3: limpia la tecla activa al soltar para ocultarla de la pantalla
   alSoltarTecla(): void {
     this.teclaActiva = null;
+  }
+
+  // Ejercicio 3 - Paso 1: acumula todos los caracteres pulsados en una cadena
+  textoAcumulado: string = '';
+
+  // Ejercicio 4 - Paso 1: contador de clics sobre el botón
+  clicsContador: number = 0;
+
+  // Ejercicio 4 - Paso 2: suma 1 al contador al clicar el botón
+  incrementarClics(): void {
+    this.clicsContador++;
+  }
+
+  // Ejercicio 4 - Paso 3: reinicia el contador a 0
+  reiniciarClics(): void {
+    this.clicsContador = 0;
   }
 }
