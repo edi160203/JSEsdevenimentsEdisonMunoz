@@ -1,8 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { FormsModule }  from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormsModule, MatButtonModule, MatChipsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -67,4 +70,26 @@ export class App {
   // Ejercicio 5 - Paso 1: guarda las últimas teclas y controla si se muestra el vídeo
   secuenciaTeclas: string = '';
   mostrarVideo: boolean = false;
+
+  // Ejercicio 6 - Paso 1: campos del formulario y envío por consola
+  campo1: string = '';
+  campo2: string = '';
+
+  enviarFormulario(): void {
+    const resultado = `${this.campo1} ${this.campo2}`;
+    console.log(resultado);
+  }
+
+  // Ejercicio 7 - Paso 2: estado y métodos para los dos eventos nuevos con Angular Material
+  estadoMaterial: string = 'Sin interacción todavía';
+
+  alDobleClicMaterial(): void {
+    this.estadoMaterial = 'Evento dblclick activado';
+    console.log(this.estadoMaterial);
+  }
+
+  alEntrarRatonMaterial(): void {
+    this.estadoMaterial = 'Evento mouseenter activado';
+    console.log(this.estadoMaterial);
+  }
 }

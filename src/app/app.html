@@ -84,6 +84,68 @@
       ></iframe>
     </div>
   }
+
+  <!-- Ejercicio 6 - Paso 3: formulario con dos campos vinculados con ngModel -->
+  <form
+    (ngSubmit)="enviarFormulario()"
+    style="margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;"
+  >
+    <input
+      type="text"
+      name="campo1"
+      [(ngModel)]="campo1"
+      placeholder="Campo 1"
+      style="padding: 0.35rem 0.5rem;"
+    />
+    <input
+      type="text"
+      name="campo2"
+      [(ngModel)]="campo2"
+      placeholder="Campo 2"
+      style="padding: 0.35rem 0.5rem;"
+    />
+    <button type="submit">
+      Enviar
+    </button>
+  </form>
+
+  <!-- Ejercicio 7 - Paso 3: componentes de Angular Material y eventos nuevos -->
+  <div
+    style="margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;"
+  >
+    <button
+      mat-raised-button
+      type="button"
+      (dblclick)="alDobleClicMaterial()"
+    >
+      Doble clic (Material)
+    </button>
+
+    <mat-chip-set>
+      <mat-chip (mouseenter)="alEntrarRatonMaterial()">
+        Pasa el ratón por aquí
+      </mat-chip>
+    </mat-chip-set>
+
+    <span>Estado: <strong>{{ estadoMaterial }}</strong></span>
+  </div>
+
   <router-outlet />
 </div>
 
