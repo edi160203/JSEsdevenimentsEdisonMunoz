@@ -146,6 +146,57 @@
     <span>Estado: <strong>{{ estadoMaterial }}</strong></span>
   </div>
 
+
+  <!-- Ejercicio 8 - Calculadora: muestra suma, resta, multiplicación y división en tiempo real,
+      y actualiza en pantalla el nombre del elemento sobre el que se coloca el cursor. -->
+
+  <section (mouseenter)="mostrarElementoCalculadora('Calculadora')">
+    <h2>Ejercicio 8 - Calculadora</h2>
+
+    <div>
+      <label for="calc-num1" (mouseenter)="mostrarElementoCalculadora('Número 1')">
+        Número 1:
+      </label>
+      <input
+        id="calc-num1"
+        type="number"
+        [(ngModel)]="num1"
+        (mouseenter)="mostrarElementoCalculadora('Número 1')"
+      />
+    </div>
+
+    <div>
+      <label for="calc-num2" (mouseenter)="mostrarElementoCalculadora('Número 2')">
+        Número 2:
+      </label>
+      <input
+        id="calc-num2"
+        type="number"
+        [(ngModel)]="num2"
+        (mouseenter)="mostrarElementoCalculadora('Número 2')"
+      />
+    </div>
+
+    <p (mouseenter)="mostrarElementoCalculadora('Elemento activo')">
+      Elemento actual: <strong>{{ elementoCalculadoraActivo }}</strong>
+    </p>
+
+    <ul (mouseenter)="mostrarElementoCalculadora('Resultados')">
+      <li (mouseenter)="mostrarElementoCalculadora('Suma')">
+        Suma: <strong>{{ resultadoSuma }}</strong>
+      </li>
+      <li (mouseenter)="mostrarElementoCalculadora('Resta')">
+        Resta: <strong>{{ resultadoResta }}</strong>
+      </li>
+      <li (mouseenter)="mostrarElementoCalculadora('Multiplicación')">
+        Multiplicación: <strong>{{ resultadoMultiplicacion }}</strong>
+      </li>
+      <li (mouseenter)="mostrarElementoCalculadora('División')">
+        División: <strong>{{ resultadoDivision }}</strong>
+      </li>
+    </ul>
+  </section>
+
   <router-outlet />
 </div>
 

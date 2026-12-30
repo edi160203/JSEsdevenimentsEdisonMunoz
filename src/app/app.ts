@@ -92,4 +92,43 @@ export class App {
     this.estadoMaterial = 'Evento mouseenter activado';
     console.log(this.estadoMaterial);
   }
+
+  // Ejercicio 8 - Paso 1: calculadora y nombre del elemento bajo el cursor
+  num1: number | null = 0;
+  num2: number | null = 0;
+  elementoCalculadoraActivo: string = 'Ningún elemento seleccionado';
+
+  mostrarElementoCalculadora(nombre: string): void {
+    this.elementoCalculadoraActivo = nombre;
+  }
+
+  private obtenerValoresCalculadora(): { a: number; b: number } {
+    return {
+      a: Number(this.num1 ?? 0),
+      b: Number(this.num2 ?? 0),
+    };
+  }
+
+  get resultadoSuma(): number {
+    const { a, b } = this.obtenerValoresCalculadora();
+    return a + b;
+  }
+
+  get resultadoResta(): number {
+    const { a, b } = this.obtenerValoresCalculadora();
+    return a - b;
+  }
+
+  get resultadoMultiplicacion(): number {
+    const { a, b } = this.obtenerValoresCalculadora();
+    return a * b;
+  }
+
+  get resultadoDivision(): string | number {
+    const { a, b } = this.obtenerValoresCalculadora();
+    if (b === 0) {
+      return 'No se puede dividir entre 0';
+    }
+    return a / b;
+  }
 }
