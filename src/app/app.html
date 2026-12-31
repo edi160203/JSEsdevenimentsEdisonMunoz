@@ -147,10 +147,32 @@
   </div>
 
 
-  <!-- Ejercicio 8 - Calculadora: muestra suma, resta, multiplicación y división en tiempo real,
-      y actualiza en pantalla el nombre del elemento sobre el que se coloca el cursor. -->
 
-  <section (mouseenter)="mostrarElementoCalculadora('Calculadora')">
+  <!-- Ejercicio 9 - Paso 1 (modificado respecto al Ejercicio 8): se envuelve la calculadora en #divPrincipal. -->
+  <!-- Ejercicio 9 - Paso 3B (modificado del Ejercicio 8): se enlaza el clic en divPrincipal para rotar la imagen. -->
+  <div id="divPrincipal" (click)="alternarRotacionImagen()">
+
+    <!-- Ejercicio 9 - Paso 2 (modificado del Ejercicio 8): título e imagen encima de la calculadora. -->
+    <header>
+      <h3>Calculadora de Edi Muñoz</h3>
+      <img
+        src="ImagenCalculadora.jpeg"
+        alt="Sello de Edi Muñoz - Calculadora"
+        width="120"
+        height="120"
+        [style.transform]="'rotate(' + anguloRotacion + 'deg)'"
+        style="transition: transform 0.6s ease;"
+      />
+      <!-- Ejercicio 9 - Paso 3B: [style.transform] aplica la rotación acumulada en grados. -->
+      <!-- Ejercicio 9 - Paso 3B: style="transition: ..." suaviza el giro de la imagen. -->
+    </header>
+
+
+
+    <!-- Ejercicio 8 - Calculadora: muestra suma, resta, multiplicación y división en tiempo real,
+        y actualiza en pantalla el nombre del elemento sobre el que se coloca el cursor. -->
+
+    <section (mouseenter)="mostrarElementoCalculadora('Calculadora')">
     <h2>Ejercicio 8 - Calculadora</h2>
 
     <div>
@@ -181,7 +203,15 @@
       Elemento actual: <strong>{{ elementoCalculadoraActivo }}</strong>
     </p>
 
-    <ul (mouseenter)="mostrarElementoCalculadora('Resultados')">
+      <!-- Ejercicio 9 - Paso 4 (modificado del Ejercicio 8): botones de operación para probar la propagación hacia #divPrincipal. -->
+      <div>
+        <button type="button" (click)="seleccionarOperacion('Suma')">+</button>
+        <button type="button" (click)="seleccionarOperacion('Resta')">-</button>
+        <button type="button" (click)="seleccionarOperacion('Multiplicación')">*</button>
+        <button type="button" (click)="seleccionarOperacion('División')">/</button>
+      </div>
+
+      <ul (mouseenter)="mostrarElementoCalculadora('Resultados')">
       <li (mouseenter)="mostrarElementoCalculadora('Suma')">
         Suma: <strong>{{ resultadoSuma }}</strong>
       </li>
@@ -196,6 +226,8 @@
       </li>
     </ul>
   </section>
+
+  </div>
 
   <router-outlet />
 </div>

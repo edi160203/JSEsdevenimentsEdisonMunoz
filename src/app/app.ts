@@ -131,4 +131,19 @@ export class App {
     }
     return a / b;
   }
+
+  // Ejercicio 9 - Paso 3 (modificado del Ejercicio 8): ángulo acumulado para rotar la imagen al hacer clic en divPrincipal.
+  anguloRotacion = 0;
+
+  alternarRotacionImagen(): void {
+    this.anguloRotacion += 360;
+  }
+
+  // Ejercicio 9 - Paso 4 (modificado del Ejercicio 8): registra la operación pulsada y deja propagar el clic a #divPrincipal.
+  operacionSeleccionada: string = 'Ninguna';
+
+  seleccionarOperacion(operacion: string): void {
+    this.operacionSeleccionada = operacion;
+    this.mostrarElementoCalculadora(operacion);
+  }
 }
